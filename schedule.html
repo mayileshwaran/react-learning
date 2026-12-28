@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Schedule — React Developer Learning Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Dark Navy Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand">
+          <img src="assets/images/logo.svg" alt="React Learning Tracker Logo" class="brand-logo" />
+          <div>
+            <div class="brand-title">React Tracker</div>
+            <div class="brand-subtitle">30-Day Handbook</div>
+          </div>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="closeSidebarBtn" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Workspace</div>
+        <a href="index.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="content.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Learning Content</span>
+        </a>
+        <a href="schedule.html" class="nav-link active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Study Schedule</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-progress-box">
+        <div class="sidebar-progress-top">
+          <span>Journey Progress</span>
+        </div>
+        <div class="sidebar-progress-track">
+          <div class="sidebar-progress-fill" id="sidebarProgressFill"></div>
+        </div>
+        <div class="sidebar-progress-sub" id="sidebarProgressText">0/30 Chapters (0%)</div>
+      </div>
+
+      <div class="sidebar-user-card">
+        <img src="assets/images/avatar.svg" alt="React Developer Avatar" class="sidebar-avatar" />
+        <div>
+          <div class="sidebar-user-name">React Developer</div>
+          <div class="sidebar-user-role">5:30 PM – 6:30 PM Daily</div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-reset-sidebar" id="resetProgressBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        <span>Reset Progress</span>
+      </button>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-heading">Study Schedule</h1>
+            <p class="page-subheading">Interactive 30-session calendar (Dec 2026 – Feb 2027). Click any date to inspect or complete its chapter.</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="badge badge-purple" style="padding:9px 15px;font-size:0.84rem;" id="scheduleProgressText">0 Completed · 30 Pending</span>
+        </div>
+      </header>
+
+      <!-- Study Schedule Metadata Strip -->
+      <section class="schedule-summary-grid" aria-label="Study Plan Details">
+        <div class="summary-mini-card">
+          <div class="summary-mini-label">Start Date</div>
+          <div class="summary-mini-value">30 Dec 2026</div>
+        </div>
+        <div class="summary-mini-card">
+          <div class="summary-mini-label">Planned Finish</div>
+          <div class="summary-mini-value">5 Feb 2027</div>
+        </div>
+        <div class="summary-mini-card">
+          <div class="summary-mini-label">Study Time</div>
+          <div class="summary-mini-value">5:30 PM – 6:30 PM</div>
+        </div>
+        <div class="summary-mini-card">
+          <div class="summary-mini-label">Session Duration</div>
+          <div class="summary-mini-value">60 Minutes</div>
+        </div>
+        <div class="summary-mini-card">
+          <div class="summary-mini-label">Total Sessions</div>
+          <div class="summary-mini-value">30 Sessions</div>
+        </div>
+      </section>
+
+      <!-- Interactive Calendar & Inspector -->
+      <section class="schedule-layout">
+        <article class="card">
+          <div class="calendar-header">
+            <div>
+              <h2 class="card-title" id="calendarMonthTitle" style="font-size:1.25rem;">December 2026</h2>
+              <p class="card-subtitle">Saturday &amp; Sunday are working study days unless listed as a holiday.</p>
+            </div>
+            <div class="calendar-nav-btns">
+              <div class="calendar-month-pills" role="group" aria-label="Jump to month">
+                <button type="button" class="month-pill active" data-month-idx="0">Dec 2026</button>
+                <button type="button" class="month-pill" data-month-idx="1">Jan 2027</button>
+                <button type="button" class="month-pill" data-month-idx="2">Feb 2027</button>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline" id="prevMonthBtn" aria-label="Previous month">← Prev</button>
+              <button type="button" class="btn btn-sm btn-outline" id="nextMonthBtn" aria-label="Next month">Next →</button>
+            </div>
+          </div>
+
+          <div class="calendar-legend">
+            <span class="legend-item"><span class="legend-dot" style="background:var(--accent-primary);"></span>Planned Study Day</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--success);"></span>Completed</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--danger);"></span>Overdue</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--warning);"></span>Excluded Holiday</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--info);"></span>Today</span>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+          </div>
+
+          <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Study Calendar"></div>
+        </article>
+
+        <aside class="card inspector-card" id="scheduleInspector" aria-live="polite"></aside>
+      </section>
+
+      <!-- Excluded Holidays Reference -->
+      <section class="card holidays-panel" aria-label="Excluded Holidays">
+        <div class="card-header" style="margin-bottom:4px;">
+          <div>
+            <h2 class="card-title">Excluded Holidays (8 Days)</h2>
+            <p class="card-subtitle">6 Government holidays and 2 Additional holidays excluded from the 30-session calendar</p>
+          </div>
+        </div>
+        <div class="holiday-pills" id="holidaysReferenceGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Reset Progress Confirmation Modal -->
+  <div class="modal-backdrop" id="resetConfirmModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-dialog modal-dialog-sm">
+      <h2 id="resetModalTitle" class="card-title" style="font-size:1.2rem;">Reset All Progress?</h2>
+      <p class="reader-text" style="margin-top:10px;">
+        This will clear all completed chapters, completion timestamps, revision checklists, and personal notes from LocalStorage. This action cannot be undone.
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
+        <button type="button" class="btn btn-outline" id="cancelResetBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmResetBtn">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/schedule.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — React Developer Learning Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Dark Navy Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand">
+          <img src="assets/images/logo.svg" alt="React Learning Tracker Logo" class="brand-logo" />
+          <div>
+            <div class="brand-title">React Tracker</div>
+            <div class="brand-subtitle">30-Day Handbook</div>
+          </div>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="closeSidebarBtn" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Workspace</div>
+        <a href="index.html" class="nav-link active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="content.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Learning Content</span>
+        </a>
+        <a href="schedule.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Study Schedule</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-progress-box">
+        <div class="sidebar-progress-top">
+          <span>Journey Progress</span>
+        </div>
+        <div class="sidebar-progress-track">
+          <div class="sidebar-progress-fill" id="sidebarProgressFill"></div>
+        </div>
+        <div class="sidebar-progress-sub" id="sidebarProgressText">0/30 Chapters (0%)</div>
+      </div>
+
+      <div class="sidebar-user-card">
+        <img src="assets/images/avatar.svg" alt="React Developer Avatar" class="sidebar-avatar" />
+        <div>
+          <div class="sidebar-user-name">React Developer</div>
+          <div class="sidebar-user-role">5:30 PM – 6:30 PM Daily</div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-reset-sidebar" id="resetProgressBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        <span>Reset Progress</span>
+      </button>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-heading">Welcome Back, React Developer!</h1>
+            <p class="page-subheading">30-Day React Learning Journey · Complete chapters in any order, anytime.</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="date-pill" title="Current Date">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span id="currentDateDisplay">Loading date...</span>
+          </div>
+          <a href="content.html" class="btn btn-primary">Explore 30 Chapters</a>
+        </div>
+      </header>
+
+      <!-- Hero Journey Banner -->
+      <section class="hero-banner" aria-label="Journey Overview">
+        <div>
+          <span class="hero-eyebrow">30-Day React Learning Journey</span>
+          <h2 class="hero-title">From React Fundamentals to an Employee Management System</h2>
+          <p style="opacity:0.9;max-width:650px;font-size:0.92rem;">
+            Track your progress through every chapter of <em>React.js: The Complete 30-Day Practical Handbook</em>.
+            Your planned schedule is a guide — complete lessons early, in parallel, or in any order you choose.
+          </p>
+          <div class="hero-meta-row">
+            <div class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Start Date: <strong>30 December 2026</strong></span>
+            </div>
+            <div class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>Planned Finish Date: <strong>5 February 2027</strong></span>
+            </div>
+            <div class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Daily Slot: <strong>5:30 PM – 6:30 PM (60 mins)</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-streak-card">
+          <div class="streak-number" id="streakCountValue">0 days</div>
+          <div class="streak-label">Current Learning Streak</div>
+          <div class="streak-sub" id="streakSubText">Best streak: 0 days · 0 active days</div>
+        </div>
+      </section>
+
+      <!-- Statistics Cards -->
+      <section class="stats-grid" aria-label="Course Statistics">
+        <article class="card card-hover stat-card">
+          <div class="stat-icon stat-icon-purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <div>
+            <div class="stat-value" id="statTotalChapters">30</div>
+            <div class="stat-label">Total Chapters</div>
+          </div>
+        </article>
+
+        <article class="card card-hover stat-card">
+          <div class="stat-icon stat-icon-green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div>
+            <div class="stat-value" id="statCompletedChapters">0</div>
+            <div class="stat-label">Completed Chapters</div>
+          </div>
+        </article>
+
+        <article class="card card-hover stat-card">
+          <div class="stat-icon stat-icon-amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="stat-value" id="statRemainingChapters">30</div>
+            <div class="stat-label">Remaining Chapters</div>
+          </div>
+        </article>
+
+        <article class="card card-hover stat-card">
+          <div class="stat-icon stat-icon-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <div>
+            <div class="stat-value" id="statOverallProgress">0%</div>
+            <div class="stat-label">Overall Progress</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Progress Visualization & Continue Learning -->
+      <section class="dashboard-grid-main">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Completed vs Remaining Progress</h2>
+              <p class="card-subtitle" id="overallCountsSubtitle">0 completed · 0 in progress · 30 not started</p>
+            </div>
+            <span class="progress-big-pct" id="overallPctLabel">0%</span>
+          </div>
+
+          <div class="progress-card-bar-wrap">
+            <div class="progress-track">
+              <div class="progress-fill" id="overallProgressFill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="chart-split">
+            <div class="donut-wrap" aria-label="Completion Ring Chart">
+              <svg class="donut-svg" viewBox="0 0 156 156">
+                <defs>
+                  <linearGradient id="donutGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#6C4DF6" />
+                    <stop offset="100%" stop-color="#10B981" />
+                  </linearGradient>
+                </defs>
+                <circle class="donut-bg" cx="78" cy="78" r="62"></circle>
+                <circle class="donut-fg" id="donutProgressCircle" cx="78" cy="78" r="62"></circle>
+              </svg>
+              <div class="donut-center">
+                <span class="donut-center-num" id="donutCenterPct">0%</span>
+                <span class="donut-center-lbl" id="donutCenterSub">0 / 30 done</span>
+              </div>
+            </div>
+
+            <div class="weekly-bars" id="weeklyBreakdownList"></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Continue Learning</h2>
+              <p class="card-subtitle">Pick up where you left off or complete your next chapter</p>
+            </div>
+          </div>
+          <div id="continueLearningContent"></div>
+        </article>
+      </section>
+
+      <!-- Recent Activity & Upcoming 5 Lessons -->
+      <section class="dashboard-grid-bottom">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Recent Completed Chapters</h2>
+              <p class="card-subtitle">Latest completions with actual timestamps</p>
+            </div>
+            <a href="content.html" class="btn btn-sm btn-outline">View All</a>
+          </div>
+          <div class="lesson-list" id="recentCompletedList"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Upcoming Five Lessons</h2>
+              <p class="card-subtitle">Next 5 incomplete chapters in your study plan</p>
+            </div>
+            <a href="schedule.html" class="btn btn-sm btn-outline">Full Schedule</a>
+          </div>
+          <div class="lesson-list" id="upcomingLessonsList"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Reset Progress Confirmation Modal -->
+  <div class="modal-backdrop" id="resetConfirmModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-dialog modal-dialog-sm">
+      <h2 id="resetModalTitle" class="card-title" style="font-size:1.2rem;">Reset All Progress?</h2>
+      <p class="reader-text" style="margin-top:10px;">
+        This will clear all completed chapters, completion timestamps, revision checklists, and personal notes from LocalStorage. This action cannot be undone.
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
+        <button type="button" class="btn btn-outline" id="cancelResetBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmResetBtn">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
