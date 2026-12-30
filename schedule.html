@@ -167,7 +167,7 @@
     <div class="modal-dialog modal-dialog-sm">
       <h2 id="resetModalTitle" class="card-title" style="font-size:1.2rem;">Reset All Progress?</h2>
       <p class="reader-text" style="margin-top:10px;">
-        This will clear all completed chapters, completion timestamps, revision checklists, and personal notes from LocalStorage. This action cannot be undone.
+        This will clear all completed chapters, completion timestamps, revision checklists, and personal notes on this device and in your cloud account. This action cannot be undone.
       </p>
       <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
         <button type="button" class="btn btn-outline" id="cancelResetBtn">Cancel</button>
@@ -178,6 +178,10 @@
 
   <script src="js/data.js"></script>
   <script src="js/storage.js"></script>
+  <script src="js/vanilla.js"></script>
   <script src="js/schedule.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/sync.js"></script>
 </body>
 </html>

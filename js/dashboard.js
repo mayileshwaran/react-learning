@@ -8,6 +8,8 @@
     const metrics = S.getDashboardMetrics();
     S.updateSidebarProgress();
 
+    const count = (k) => Object.values(metrics.state.chapters).filter((c) => c[k]).length;
+
     // Live current date
     const currentDateEl = document.getElementById('currentDateDisplay');
     if (currentDateEl) {
@@ -34,7 +36,7 @@
     setText('overallPctLabel', `${metrics.overallPercent}%`);
     setText(
       'overallCountsSubtitle',
-      `${metrics.completedCount} completed · ${metrics.inProgressCount} in progress · ${metrics.notStartedCount} not started`
+      `${metrics.completedCount} completed · ${metrics.inProgressCount} in progress · ${metrics.notStartedCount} not started · Topics ${count('topicDone')} done, ${30 - count('topicDone')} pending · Practicals ${count('practicalDone')} done, ${30 - count('practicalDone')} pending`
     );
     const barFill = document.getElementById('overallProgressFill');
     if (barFill) barFill.style.width = `${metrics.overallPercent}%`;

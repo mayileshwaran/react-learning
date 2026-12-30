@@ -20,6 +20,10 @@
         completedAt: null,
         checklist: new Array((ch.checklist || []).length).fill(false),
         notes: '',
+        topicDone: false,
+        practicalDone: false,
+        code: null,
+        updatedAt: 0,
       };
     });
     return map;
@@ -60,6 +64,10 @@
               completedAt: saved.completedAt || null,
               checklist,
               notes: typeof saved.notes === 'string' ? saved.notes : '',
+              topicDone: saved.topicDone ?? status === 'completed',
+              practicalDone: saved.practicalDone ?? status === 'completed',
+              code: saved.code || null,
+              updatedAt: saved.updatedAt || 0,
             };
           }
         });
@@ -78,9 +86,16 @@
     }
   }
 
-  function saveState(state) {
+  function saveState(state, fromCloud) {
     try {
+      if (!fromCloud) {
+        const old = loadState().chapters;
+        Object.entries(state.chapters).forEach(([k, c]) => {
+          if (JSON.stringify({ ...c, updatedAt: 0 }) !== JSON.stringify({ ...old[k], updatedAt: 0 })) c.updatedAt = Date.now();
+        });
+      }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (!fromCloud) window.dispatchEvent(new Event('tracker:saved'));
     } catch (err) {
       console.error('Failed to save LocalStorage state:', err);
     }
@@ -88,6 +103,7 @@
 
   function resetAllProgress() {
     const fresh = getInitialState();
+    Object.values(fresh.chapters).forEach((c) => (c.updatedAt = Date.now()));
     saveState(fresh);
     return fresh;
   }
@@ -140,9 +156,27 @@
       state.lastOpenedChapter = day;
       pushActivity(state, day, 'completed');
     }
+    cur.topicDone = cur.practicalDone = cur.status === 'completed';
 
     saveState(state);
     return state;
+  }
+
+  function togglePart(day, part) {
+    const state = loadState();
+    const cur = state.chapters[String(day)];
+    cur[part] = !cur[part];
+    const both = cur.topicDone && cur.practicalDone;
+    cur.status = both ? 'completed' : cur.topicDone || cur.practicalDone ? 'in_progress' : 'not_started';
+    cur.progress = both ? 100 : cur.status === 'in_progress' ? 50 : 0;
+    cur.completedAt = both ? new Date().toISOString() : null;
+    saveState(state);
+  }
+
+  function saveCode(day, code) {
+    const state = loadState();
+    state.chapters[String(day)].code = code;
+    saveState(state);
   }
 
   function toggleChapterInProgress(day) {
@@ -509,6 +543,8 @@
     resetAllProgress,
     markChapterOpened,
     toggleChapterComplete,
+    togglePart,
+    saveCode,
     toggleChapterInProgress,
     toggleChecklistItem,
     saveChapterNotes,

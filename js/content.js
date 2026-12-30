@@ -8,7 +8,7 @@
   let activeWeek = 'all';
   let searchQuery = '';
   let currentModalDay = null;
-  let activeReaderTab = 'overview';
+  let activeReaderTab = 'lab';
 
   function formatStatusLabel(status) {
     if (status === 'completed') return 'Completed';
@@ -144,7 +144,7 @@
     });
   }
 
-  function openChapterModal(day, tab = 'overview') {
+  function openChapterModal(day, tab = 'lab') {
     const ch = chapters.find((c) => c.day === day);
     if (!ch) return;
     currentModalDay = day;
@@ -178,6 +178,42 @@
         </div>
         <pre class="code-pre"><code id="${id}">${S.escapeHtml(body)}</code></pre>
       </div>`;
+  }
+
+  function renderLab(body, ch, st) {
+    const v = window.VANILLA[ch.day - 1];
+    const base = { html: v.html, css: v.css, js: v.js };
+    const code = { ...base, ...st.code };
+    const e = S.escapeHtml;
+    body.innerHTML = `
+      <h3>Learning objectives</h3><ul class="reader-list">${ch.learningObjectives.map((o) => `<li>${e(o)}</li>`).join('')}</ul>
+      <h3>Theory</h3><p class="reader-text">${e(v.theory)}</p>
+      <h3>Syntax</h3><pre class="code-pre"><code>${e(v.syntax)}</code></pre>
+      <div class="lab-row"><button class="btn btn-sm btn-success" data-part="topicDone">${st.topicDone ? 'Topic completed ✓ (undo)' : 'Complete topic'}</button></div>
+      <h3>Practical</h3><ol class="reader-list">${v.steps.map((s) => `<li>${e(s)}</li>`).join('')}</ol>
+      <p class="expected-box">Expected output: ${e(v.expected)}</p>
+      <div class="lab-row">${['html', 'css', 'js'].map((l) => `<button class="btn btn-sm btn-outline" data-lang="${l}">${l.toUpperCase()}</button>`).join('')}</div>
+      <textarea class="lab-code" spellcheck="false" aria-label="Code editor"></textarea>
+      <div class="lab-row"><button class="btn btn-sm btn-primary" data-run>Run Code</button><button class="btn btn-sm btn-outline" data-reset>Reset</button>
+      <button class="btn btn-sm btn-success" data-part="practicalDone">${st.practicalDone ? 'Practical completed ✓ (undo)' : 'Complete practical'}</button></div>
+      <iframe class="lab-frame" title="Live Preview" sandbox="allow-scripts allow-forms allow-modals"></iframe>`;
+    const area = body.querySelector('textarea');
+    let lang = 'js';
+    const show = (l) => {
+      lang = l;
+      area.value = code[l];
+      body.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('btn-primary', b.dataset.lang === l));
+    };
+    const run = () => {
+      body.querySelector('iframe').srcdoc = `<meta name="viewport" content="width=device-width"><style>${code.css}</style>${code.html}<pre id="err" style="color:red"></pre><script>onerror=m=>{document.getElementById('err').textContent=m}<\/script><script>${code.js.replace(/<\/script/gi, '<\\/script')}<\/script>`;
+    };
+    area.oninput = () => { code[lang] = area.value; S.saveCode(ch.day, code); };
+    body.querySelectorAll('[data-lang]').forEach((b) => (b.onclick = () => show(b.dataset.lang)));
+    body.querySelector('[data-run]').onclick = run;
+    body.querySelector('[data-reset]').onclick = () => { Object.assign(code, base); S.saveCode(ch.day, null); show(lang); run(); };
+    body.querySelectorAll('[data-part]').forEach((b) => (b.onclick = () => { S.togglePart(ch.day, b.dataset.part); renderModalContent(); renderChaptersGrid(); }));
+    show('js');
+    run();
   }
 
   function renderModalContent() {
@@ -228,7 +264,8 @@
     // Tabs
     const tabsEl = document.getElementById('readerTabs');
     const tabDefs = [
-      { id: 'overview', label: 'Overview & Theory' },
+      { id: 'lab', label: 'Vanilla JS Lab' },
+      { id: 'overview', label: 'Handbook (React reference)' },
       { id: 'examples', label: 'Practical & Code Examples' },
       { id: 'exercises', label: 'Exercises & Interview' },
       { id: 'debugging', label: 'Debugging & Checklist' },
@@ -241,7 +278,9 @@
       .join('');
 
     const bodyEl = document.getElementById('readerBody');
-    if (activeReaderTab === 'overview') {
+    if (activeReaderTab === 'lab') {
+      renderLab(bodyEl, ch, st);
+    } else if (activeReaderTab === 'overview') {
       bodyEl.innerHTML = `
         <div class="reader-section">
           <h3 class="reader-section-title"><span class="reader-section-num">1</span> Learning Objectives</h3>
@@ -379,7 +418,7 @@
         <div class="reader-section">
           <h3 class="reader-section-title">Personal Study Notes</h3>
           <textarea class="notes-textarea" id="chapterNotesInput" placeholder="Write key takeaways, questions, or links for Day ${ch.day}...">${S.escapeHtml(st.notes)}</textarea>
-          <div style="margin-top:8px;font-size:0.78rem;color:var(--text-muted);" id="notesSavedHint">Notes auto-save to LocalStorage as you type.</div>
+          <div style="margin-top:8px;font-size:0.78rem;color:var(--text-muted);" id="notesSavedHint">Notes save automatically.</div>
         </div>`;
     }
 
@@ -444,7 +483,7 @@
       notesEl.addEventListener('input', () => {
         S.saveChapterNotes(ch.day, notesEl.value);
         const hint = document.getElementById('notesSavedHint');
-        if (hint) hint.textContent = 'Saved to LocalStorage ✓';
+        if (hint) hint.textContent = 'Saved ✓';
         renderChaptersGrid();
       });
     }
